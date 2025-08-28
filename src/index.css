@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Felt table subtle texture */
+.table-felt {
+  background-color: rgb(6 95 70); /* emerald-900-ish */
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position:
+    0 0,
+    8px 8px;
+}
+
+/* 3D context for flip */
+.perspective {
+  perspective: 900px;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Face-down inner border using shadow */
+.card-back {
+  box-shadow: inset 0 0 0 4px #fff;
+}
+
+/* --- Peek flip utilities --- */
+.flip-scene {
+  perspective: 900px;
+}
+.flip-card {
+  position: relative;
+  width: 3.5rem; /* w-14 */
+  height: 5rem; /* h-20 */
+  transform: rotateY(180deg);
+  transform-style: preserve-3d;
+  transition: transform 280ms ease-in-out;
+}
+.flip-card.is-peeking {
+  transform: rotateY(0deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
